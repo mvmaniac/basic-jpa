@@ -29,12 +29,12 @@ spring:
 
   jpa:
     open-in-view: false
+    show-sql: false
     properties:
       hibernate:
         default_batch_fetch_size: 16
         id.new_generator_mappings: true
         format_sql: false
-        show_sql: false
         use_sql_comments: false
     hibernate:
       ddl-auto: validate

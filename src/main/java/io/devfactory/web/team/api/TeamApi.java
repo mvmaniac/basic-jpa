@@ -38,7 +38,7 @@ public class TeamApi {
   }
 
   @GetMapping("/{id}")
-  public ResponseEntity<TeamResponseView> retrieveBoard(@PathVariable("id") Long id) {
+  public ResponseEntity<TeamResponseView> retrieveBoard(@PathVariable Long id) {
     final var foundTeam = teamService.findTeam(id);
     return ResponseEntity.ok(TeamMapper.INSTANCE.toView(foundTeam));
   }
@@ -65,14 +65,14 @@ public class TeamApi {
   }
 
   @PutMapping("/{id}")
-  public ResponseEntity<Map<String, Object>> modifyBoard(@PathVariable("id") Long id,
+  public ResponseEntity<Map<String, Object>> modifyBoard(@PathVariable Long id,
       @Valid @RequestBody TeamModifyRequestView requestView) {
     final var changedId = teamService.changeTeam(id, requestView.toTeam());
     return ResponseEntity.ok(Map.of("id", changedId));
   }
 
   @PutMapping("/query/{id}")
-  public ResponseEntity<Map<String, Object>> modifyBoardWithQuery(@PathVariable("id") Long id,
+  public ResponseEntity<Map<String, Object>> modifyBoardWithQuery(@PathVariable Long id,
       @Valid @RequestBody TeamModifyRequestView requestView) {
     final var changedId = teamService.changeTeamWithQuery(id, requestView.toTeam());
     return ResponseEntity.ok(Map.of("id", changedId));
@@ -80,7 +80,7 @@ public class TeamApi {
 
   @PutMapping("/query/{id}/ex")
   public ResponseEntity<Map<String, Object>> modifyBoardWithQueryException(
-      @PathVariable("id") Long id,
+      @PathVariable Long id,
       @Valid @RequestBody TeamModifyRequestView requestView) throws Exception {
     final var changedId = teamService.changeTeamWithQueryException(id, requestView.toTeam());
     return ResponseEntity.ok(Map.of("id", changedId));
@@ -88,21 +88,22 @@ public class TeamApi {
 
   @PutMapping("/query/{id}/run-ex")
   public ResponseEntity<Map<String, Object>> modifyBoardWithQueryRuntimeException(
-      @PathVariable("id") Long id, @Valid @RequestBody TeamModifyRequestView requestView) {
+      @PathVariable Long id, @Valid @RequestBody TeamModifyRequestView requestView) {
     final var changedId = teamService.changeTeamWithQueryRuntimeException(id, requestView.toTeam());
     return ResponseEntity.ok(Map.of("id", changedId));
   }
 
   @DeleteMapping("/{id}")
-  public ResponseEntity<Object> removeBoard(@PathVariable("id") Long id) {
+  public ResponseEntity<Object> removeBoard(@PathVariable Long id) {
     teamService.deleteTeam(id);
     return ResponseEntity.noContent().build();
   }
 
   @DeleteMapping("/query/{id}")
-  public ResponseEntity<Object> removeBoardWithQuery(@PathVariable("id") Long id) {
+  public ResponseEntity<Object> removeBoardWithQuery(@PathVariable Long id) {
     teamService.deleteTeamWithQuery(id);
     return ResponseEntity.noContent().build();
   }
 
 }
+

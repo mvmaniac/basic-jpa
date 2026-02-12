@@ -56,7 +56,7 @@ public class BoardApi {
   }
 
   @GetMapping("/{id}")
-  public ResponseEntity<BoardResponseView> retrieveBoard(@PathVariable("id") Long id) {
+  public ResponseEntity<BoardResponseView> retrieveBoard(@PathVariable Long id) {
     final var foundBoard = boardService.findBoard(id);
     return ResponseEntity.ok(BoardMapper.INSTANCE.toView(foundBoard));
   }
@@ -83,14 +83,14 @@ public class BoardApi {
   }
 
   @PutMapping("/{id}")
-  public ResponseEntity<Map<String, Object>> modifyBoard(@PathVariable("id") Long id,
+  public ResponseEntity<Map<String, Object>> modifyBoard(@PathVariable Long id,
       @Valid @RequestBody BoardModifyRequestView requestView) {
     final var changedId = boardService.changeBoard(id, requestView.toBoard(), getTempMember());
     return ResponseEntity.ok(Map.of("id", changedId));
   }
 
   @PutMapping("/query/{id}")
-  public ResponseEntity<Map<String, Object>> modifyBoardWithQuery(@PathVariable("id") Long id,
+  public ResponseEntity<Map<String, Object>> modifyBoardWithQuery(@PathVariable Long id,
       @Valid @RequestBody BoardModifyRequestView requestView) {
     final var changedId = boardService.changeBoardWithQuery(id, requestView.toBoard(), getTempMember());
     return ResponseEntity.ok(Map.of("id", changedId));
@@ -98,7 +98,7 @@ public class BoardApi {
 
   @PutMapping("/query/{id}/ex")
   public ResponseEntity<Map<String, Object>> modifyBoardWithQueryException(
-      @PathVariable("id") Long id,
+      @PathVariable Long id,
       @Valid @RequestBody BoardModifyRequestView requestView) throws Exception {
     final var changedId = boardService.changeBoardWithQueryException(id, requestView.toBoard(), getTempMember());
     return ResponseEntity.ok(Map.of("id", changedId));
@@ -106,19 +106,19 @@ public class BoardApi {
 
   @PutMapping("/query/{id}/run-ex")
   public ResponseEntity<Map<String, Object>> modifyBoardWithQueryRuntimeException(
-      @PathVariable("id") Long id, @Valid @RequestBody BoardModifyRequestView requestView) {
+      @PathVariable Long id, @Valid @RequestBody BoardModifyRequestView requestView) {
     final var changedId = boardService.changeBoardWithQueryRuntimeException(id, requestView.toBoard(), getTempMember());
     return ResponseEntity.ok(Map.of("id", changedId));
   }
 
   @DeleteMapping("/{id}")
-  public ResponseEntity<Object> removeBoard(@PathVariable("id") Long id) {
+  public ResponseEntity<Object> removeBoard(@PathVariable Long id) {
     boardService.deleteBoard(id);
     return ResponseEntity.noContent().build();
   }
 
   @DeleteMapping("/query/{id}")
-  public ResponseEntity<Object> removeBoardWithQuery(@PathVariable("id") Long id) {
+  public ResponseEntity<Object> removeBoardWithQuery(@PathVariable Long id) {
     boardService.deleteBoardWithQuery(id);
     return ResponseEntity.noContent().build();
   }
@@ -129,3 +129,4 @@ public class BoardApi {
   }
 
 }
+

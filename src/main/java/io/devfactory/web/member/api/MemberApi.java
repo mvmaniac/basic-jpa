@@ -38,7 +38,7 @@ public class MemberApi {
   }
 
   @GetMapping("/{id}")
-  public ResponseEntity<MemberResponseView> retrieveMember(@PathVariable("id") Long id) {
+  public ResponseEntity<MemberResponseView> retrieveMember(@PathVariable Long id) {
     final var foundMember = memberService.findMember(id);
     return ResponseEntity.ok(MemberMapper.INSTANCE.toView(foundMember));
   }
@@ -65,14 +65,14 @@ public class MemberApi {
   }
 
   @PutMapping("/{id}")
-  public ResponseEntity<Map<String, Long>> modifyMember(@PathVariable("id") Long id,
+  public ResponseEntity<Map<String, Long>> modifyMember(@PathVariable Long id,
       @Valid @RequestBody MemberModifyRequestView requestView) {
     final var changedId = memberService.changeMember(id, requestView.toMember());
     return ResponseEntity.ok(Map.of("id", changedId));
   }
 
   @PutMapping("/query/{id}")
-  public ResponseEntity<Map<String, Long>> modifyMemberWithQuery(@PathVariable("id") Long id,
+  public ResponseEntity<Map<String, Long>> modifyMemberWithQuery(@PathVariable Long id,
       @Valid @RequestBody MemberModifyRequestView requestView) {
     final var changedId = memberService.changeMemberWithQuery(id, requestView.toMember());
     return ResponseEntity.ok(Map.of("id", changedId));
@@ -80,7 +80,7 @@ public class MemberApi {
 
   @PutMapping("/query/{id}/ex")
   public ResponseEntity<Map<String, Long>> modifyMemberWithQueryException(
-      @PathVariable("id") Long id,
+      @PathVariable Long id,
       @Valid @RequestBody MemberModifyRequestView requestView) throws Exception {
     final var changedId = memberService.changeMemberWithQueryException(id, requestView.toMember());
     return ResponseEntity.ok(Map.of("id", changedId));
@@ -88,21 +88,22 @@ public class MemberApi {
 
   @PutMapping("/query/{id}/run-ex")
   public ResponseEntity<Map<String, Long>> modifyMemberWithQueryRuntimeException(
-      @PathVariable("id") Long id, @Valid @RequestBody MemberModifyRequestView requestView) {
+      @PathVariable Long id, @Valid @RequestBody MemberModifyRequestView requestView) {
     final var changedId = memberService.changeMemberWithQueryRuntimeException(id, requestView.toMember());
     return ResponseEntity.ok(Map.of("id", changedId));
   }
 
   @DeleteMapping("/{id}")
-  public ResponseEntity<Object> removeMember(@PathVariable("id") Long id) {
+  public ResponseEntity<Object> removeMember(@PathVariable Long id) {
     memberService.deleteMember(id);
     return ResponseEntity.noContent().build();
   }
 
   @DeleteMapping("/query/{id}")
-  public ResponseEntity<Object> removeMemberWithQuery(@PathVariable("id") Long id) {
+  public ResponseEntity<Object> removeMemberWithQuery(@PathVariable Long id) {
     memberService.deleteMemberWithQuery(id);
     return ResponseEntity.noContent().build();
   }
 
 }
+

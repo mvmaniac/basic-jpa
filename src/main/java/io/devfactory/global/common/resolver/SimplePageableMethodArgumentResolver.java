@@ -1,7 +1,7 @@
 package io.devfactory.global.common.resolver;
 
+import org.jspecify.annotations.NonNull;
 import org.springframework.core.MethodParameter;
-import org.springframework.lang.NonNull;
 import org.springframework.web.bind.support.WebDataBinderFactory;
 import org.springframework.web.context.request.NativeWebRequest;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
