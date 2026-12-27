@@ -1,5 +1,5 @@
-# Created by https://www.toptal.com/developers/gitignore/api/windows,macos,svn,git,maven,gradle,eclipse,androidstudio,jetbrains+all,visualstudiocode,android,java,kotlin,node,yarn,react,vuejs,angular,python,go,rust,ansible,terraform,sonarqube
-# Edit at https://www.toptal.com/developers/gitignore?templates=windows,macos,svn,git,maven,gradle,eclipse,androidstudio,jetbrains+all,visualstudiocode,android,java,kotlin,node,yarn,react,vuejs,angular,python,go,rust,ansible,terraform,sonarqube
+# Created by https://www.toptal.com/developers/gitignore/api/go,git,svn,java,node,rust,yarn,macos,maven,react,vuejs,gradle,kotlin,python,android,angular,ansible,eclipse,windows,sonarqube,terraform,androidstudio,jetbrains+all,visualstudiocode
+# Edit at https://www.toptal.com/developers/gitignore?templates=go,git,svn,java,node,rust,yarn,macos,maven,react,vuejs,gradle,kotlin,python,android,angular,ansible,eclipse,windows,sonarqube,terraform,androidstudio,jetbrains+all,visualstudiocode
 
 ### Android ###
 # Gradle files
@@ -953,19 +953,4 @@ obj/
 ### Terraform Plan (by YHS) ###
 **/*.terraform.plan
 
-### Quasar (by YHS) ###
-# Quasar core related directories
-.quasar
-/quasar.config.*.temporary.compiled*
-
-# Cordova related directories and files
-/src-cordova/node_modules
-/src-cordova/platforms
-/src-cordova/plugins
-/src-cordova/www
-
-# Capacitor related directories and files
-/src-capacitor/www
-/src-capacitor/node_modules
-
-# End of https://www.toptal.com/developers/gitignore/api/windows,macos,svn,git,maven,gradle,eclipse,androidstudio,jetbrains+all,visualstudiocode,android,java,kotlin,node,yarn,react,vuejs,angular,python,go,rust,ansible,terraform,sonarqube
+# End of https://www.toptal.com/developers/gitignore/api/go,git,svn,java,node,rust,yarn,macos,maven,react,vuejs,gradle,kotlin,python,android,angular,ansible,eclipse,windows,sonarqube,terraform,androidstudio,jetbrains+all,visualstudiocode
