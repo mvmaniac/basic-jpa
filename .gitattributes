@@ -1,0 +1,15 @@
+# 텍스트 파일은 저장소·작업 트리 모두 LF
+* text=auto eol=lf
+
+# 셸 스크립트는 LF 명시 (CRLF면 실행 불가)
+gradlew text eol=lf
+
+# Windows 배치 파일은 CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# diff에 메서드명 표시
+*.java diff=java
+
+# 바이너리
+*.jar binary
