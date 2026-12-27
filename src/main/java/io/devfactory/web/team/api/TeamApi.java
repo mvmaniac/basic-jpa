@@ -14,7 +14,6 @@ import java.util.Map;
 
 import static io.devfactory.global.util.UriUtils.buildUriToRetrieveById;
 
-@SuppressWarnings("squid:S112")
 @RequestMapping("/api/teams")
 @RestController
 public class TeamApi {
