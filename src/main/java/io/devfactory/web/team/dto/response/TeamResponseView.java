@@ -1,10 +1,9 @@
 package io.devfactory.web.team.dto.response;
 
 import io.devfactory.global.constant.Yn;
+import java.time.LocalDateTime;
 import lombok.Builder;
 import lombok.Getter;
-
-import java.time.LocalDateTime;
 
 @SuppressWarnings("ClassCanBeRecord")
 @Getter
@@ -20,8 +19,15 @@ public class TeamResponseView {
   private final LocalDateTime createdDate;
 
   @Builder
-  public TeamResponseView(Long id, String teamType, String teamTypeName, String title,
-      String description, Yn useYn, String createdId, LocalDateTime createdDate) {
+  public TeamResponseView(
+      Long id,
+      String teamType,
+      String teamTypeName,
+      String title,
+      String description,
+      Yn useYn,
+      String createdId,
+      LocalDateTime createdDate) {
     this.id = id;
     this.teamType = teamType;
     this.teamTypeName = teamTypeName;

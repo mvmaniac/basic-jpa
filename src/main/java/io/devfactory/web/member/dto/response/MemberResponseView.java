@@ -1,14 +1,13 @@
 package io.devfactory.web.member.dto.response;
 
 import io.devfactory.global.constant.Yn;
+import java.time.LocalDateTime;
 import lombok.Builder;
 import lombok.Getter;
 
-import java.time.LocalDateTime;
-
 @Getter
 public class MemberResponseView {
-  
+
   public final Long id;
   public final String email;
   public final String username;
@@ -18,8 +17,14 @@ public class MemberResponseView {
   public final LocalDateTime updatedDate;
 
   @Builder
-  private MemberResponseView(Long id, String email, String username, String grade, Yn useYn,
-      LocalDateTime createdDate, LocalDateTime updatedDate) {
+  private MemberResponseView(
+      Long id,
+      String email,
+      String username,
+      String grade,
+      Yn useYn,
+      LocalDateTime createdDate,
+      LocalDateTime updatedDate) {
     this.id = id;
     this.email = email;
     this.username = username;

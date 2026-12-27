@@ -6,12 +6,11 @@ import io.devfactory.global.error.ServiceRuntimeException;
 import io.devfactory.web.board.domain.mysql.Board;
 import io.devfactory.web.board.repository.BoardRepository;
 import io.devfactory.web.member.domain.mysql.Member;
+import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Slice;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @SuppressWarnings({"squid:S112"})
 @MysqlTransaction

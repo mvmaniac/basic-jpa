@@ -1,13 +1,12 @@
 package io.devfactory.web.member.repository;
 
+import static io.devfactory.web.member.domain.mysql.QMember.member;
+
 import com.querydsl.jpa.impl.JPAQueryFactory;
 import io.devfactory.web.member.domain.mysql.Member;
-import lombok.RequiredArgsConstructor;
-
 import java.time.LocalDateTime;
 import java.util.List;
-
-import static io.devfactory.web.member.domain.mysql.QMember.member;
+import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
 public class MemberRepositorySupportImpl implements MemberRepositorySupport {

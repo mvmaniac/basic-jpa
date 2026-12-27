@@ -1,19 +1,23 @@
 package io.devfactory.web.team.domain.postgresql;
 
-import io.devfactory.global.constant.Yn;
-import io.devfactory.global.model.BaseTimeEntity;
-import io.devfactory.web.team.domain.TeamType;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-
-import jakarta.persistence.*;
-
 import static io.devfactory.global.constant.Yn.Y;
 import static jakarta.persistence.EnumType.STRING;
 import static jakarta.persistence.GenerationType.SEQUENCE;
 import static lombok.AccessLevel.PROTECTED;
 
+import io.devfactory.global.constant.Yn;
+import io.devfactory.global.model.BaseTimeEntity;
+import io.devfactory.web.team.domain.TeamType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.SequenceGenerator;
+import jakarta.persistence.Table;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 @NoArgsConstructor(access = PROTECTED)
 @Getter

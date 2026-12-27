@@ -1,9 +1,8 @@
 package io.devfactory.web.board.dto.response;
 
+import java.util.List;
 import lombok.Getter;
 import org.springframework.data.domain.Slice;
-
-import java.util.List;
 
 @Getter
 public class SliceBoardsResponseView {

@@ -1,13 +1,13 @@
 package io.devfactory.global.common.resolver;
 
+import static org.springframework.util.StringUtils.hasLength;
+
 import org.jspecify.annotations.NonNull;
 import org.springframework.core.MethodParameter;
 import org.springframework.web.bind.support.WebDataBinderFactory;
 import org.springframework.web.context.request.NativeWebRequest;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.method.support.ModelAndViewContainer;
-
-import static org.springframework.util.StringUtils.hasLength;
 
 public class SimplePageableMethodArgumentResolver implements HandlerMethodArgumentResolver {
 
@@ -35,8 +35,10 @@ public class SimplePageableMethodArgumentResolver implements HandlerMethodArgume
   }
 
   @Override
-  public Object resolveArgument(@NonNull MethodParameter parameter,
-      ModelAndViewContainer mavContainer, NativeWebRequest webRequest,
+  public Object resolveArgument(
+      @NonNull MethodParameter parameter,
+      ModelAndViewContainer mavContainer,
+      NativeWebRequest webRequest,
       WebDataBinderFactory binderFactory) {
 
     String pageParameter = webRequest.getParameter(pageParameterName);
@@ -48,8 +50,12 @@ public class SimplePageableMethodArgumentResolver implements HandlerMethodArgume
       return null;
     }
 
-    var page = hasLength(pageParameter) ? parseAndApplyBoundaries(pageParameter, Integer.MAX_VALUE) : fallbackPageable.getPage();
-    var size = hasLength(sizeParameter) ? parseAndApplyBoundaries(sizeParameter, DEFAULT_MAX_LIMIT_SIZE) : fallbackPageable.getSize();
+    var page = hasLength(pageParameter)
+        ? parseAndApplyBoundaries(pageParameter, Integer.MAX_VALUE)
+        : fallbackPageable.getPage();
+    var size = hasLength(sizeParameter)
+        ? parseAndApplyBoundaries(sizeParameter, DEFAULT_MAX_LIMIT_SIZE)
+        : fallbackPageable.getSize();
 
     page = Math.max(page - 1, 0);
 

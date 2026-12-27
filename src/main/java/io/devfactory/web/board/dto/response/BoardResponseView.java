@@ -1,10 +1,9 @@
 package io.devfactory.web.board.dto.response;
 
 import io.devfactory.global.constant.Yn;
+import java.time.LocalDateTime;
 import lombok.Builder;
 import lombok.Getter;
-
-import java.time.LocalDateTime;
 
 @Getter
 public class BoardResponseView {
@@ -20,8 +19,16 @@ public class BoardResponseView {
   private final LocalDateTime createdDate;
 
   @Builder
-  private BoardResponseView(Long id, String boardType, String boardTypeName, String title,
-      String contents, Yn useYn, Long writerId, String writerName, LocalDateTime createdDate) {
+  private BoardResponseView(
+      Long id,
+      String boardType,
+      String boardTypeName,
+      String title,
+      String contents,
+      Yn useYn,
+      Long writerId,
+      String writerName,
+      LocalDateTime createdDate) {
     this.id = id;
     this.boardType = boardType;
     this.boardTypeName = boardTypeName;

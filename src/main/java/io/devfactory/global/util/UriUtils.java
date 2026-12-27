@@ -1,9 +1,8 @@
 package io.devfactory.global.util;
 
+import java.net.URI;
 import lombok.experimental.UtilityClass;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
-
-import java.net.URI;
 
 @UtilityClass
 public class UriUtils {
@@ -13,8 +12,7 @@ public class UriUtils {
         .fromCurrentRequest()
         .path("/{id}")
         .buildAndExpand(retrieveId)
-        .toUri()
-        ;
+        .toUri();
   }
 
 }

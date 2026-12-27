@@ -26,7 +26,7 @@ public class SimplePageable {
     if (size < 1) {
       throw new IllegalArgumentException("Size must be greater than zero.");
     }
-    
+
     this.page = page;
     this.size = size;
   }

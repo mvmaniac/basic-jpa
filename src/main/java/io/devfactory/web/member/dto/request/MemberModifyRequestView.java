@@ -3,11 +3,10 @@ package io.devfactory.web.member.dto.request;
 import io.devfactory.global.constant.Yn;
 import io.devfactory.web.member.domain.mysql.Member;
 import io.devfactory.web.member.dto.MemberMapper;
-import lombok.Builder;
-import lombok.Getter;
-
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import lombok.Builder;
+import lombok.Getter;
 
 @Getter
 public class MemberModifyRequestView {
@@ -21,8 +20,14 @@ public class MemberModifyRequestView {
   private final Yn useYn;
 
   @Builder
-  private MemberModifyRequestView(String email, String username, String password,
-      LocalDate birthDay, LocalDateTime alarmDate, String grade, Yn useYn) {
+  private MemberModifyRequestView(
+      String email,
+      String username,
+      String password,
+      LocalDate birthDay,
+      LocalDateTime alarmDate,
+      String grade,
+      Yn useYn) {
     this.email = email;
     this.username = username;
     this.password = password;

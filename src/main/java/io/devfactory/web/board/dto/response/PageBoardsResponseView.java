@@ -1,9 +1,8 @@
 package io.devfactory.web.board.dto.response;
 
+import java.util.List;
 import lombok.Getter;
 import org.springframework.data.domain.Page;
-
-import java.util.List;
 
 @Getter
 public class PageBoardsResponseView {
@@ -13,7 +12,10 @@ public class PageBoardsResponseView {
   private final boolean hasNext;
   private final List<BoardResponseView> boards;
 
-  private PageBoardsResponseView(long totalCount, int totalPage, boolean hasNext,
+  private PageBoardsResponseView(
+      long totalCount,
+      int totalPage,
+      boolean hasNext,
       List<BoardResponseView> boards) {
     this.totalCount = totalCount;
     this.totalPage = totalPage;
@@ -22,7 +24,8 @@ public class PageBoardsResponseView {
   }
 
   public static PageBoardsResponseView of(Page<BoardResponseView> page) {
-    return new PageBoardsResponseView(page.getTotalElements(), page.getTotalPages(), page.hasNext(), page.getContent());
+    return new PageBoardsResponseView(
+        page.getTotalElements(), page.getTotalPages(), page.hasNext(), page.getContent());
   }
 
 }

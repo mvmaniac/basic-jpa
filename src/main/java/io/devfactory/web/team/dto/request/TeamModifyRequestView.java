@@ -1,8 +1,8 @@
 package io.devfactory.web.team.dto.request;
 
 import io.devfactory.global.constant.Yn;
-import io.devfactory.web.team.domain.postgresql.Team;
 import io.devfactory.web.team.domain.TeamType;
+import io.devfactory.web.team.domain.postgresql.Team;
 import io.devfactory.web.team.dto.TeamMapper;
 import lombok.Builder;
 import lombok.Getter;

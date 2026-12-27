@@ -1,19 +1,26 @@
 package io.devfactory.web.board.domain.mysql;
 
-import io.devfactory.global.constant.Yn;
-import io.devfactory.global.model.BaseTimeEntity;
-import io.devfactory.web.board.domain.BoardType;
-import io.devfactory.web.member.domain.mysql.Member;
-import jakarta.persistence.*;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-
 import static io.devfactory.global.constant.Yn.Y;
 import static jakarta.persistence.EnumType.STRING;
 import static jakarta.persistence.FetchType.LAZY;
 import static jakarta.persistence.GenerationType.IDENTITY;
 import static lombok.AccessLevel.PROTECTED;
+
+import io.devfactory.global.constant.Yn;
+import io.devfactory.global.model.BaseTimeEntity;
+import io.devfactory.web.board.domain.BoardType;
+import io.devfactory.web.member.domain.mysql.Member;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 @NoArgsConstructor(access = PROTECTED)
 @Getter

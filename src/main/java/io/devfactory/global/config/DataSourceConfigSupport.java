@@ -1,5 +1,8 @@
 package io.devfactory.global.config;
 
+import jakarta.persistence.EntityManagerFactory;
+import java.util.Properties;
+import javax.sql.DataSource;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.hibernate.autoconfigure.HibernateProperties;
 import org.springframework.boot.hibernate.autoconfigure.HibernateSettings;
@@ -12,10 +15,6 @@ import org.springframework.orm.jpa.JpaTransactionManager;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter;
 import org.springframework.transaction.PlatformTransactionManager;
-
-import jakarta.persistence.EntityManagerFactory;
-import javax.sql.DataSource;
-import java.util.Properties;
 
 public class DataSourceConfigSupport {
 
@@ -31,7 +30,8 @@ public class DataSourceConfigSupport {
     return new HibernateProperties();
   }
 
-  protected Properties buildJpaProperties(JpaProperties jpaProperties,
+  protected Properties buildJpaProperties(
+      JpaProperties jpaProperties,
       HibernateProperties hibernateProperties) {
     final var hibernatePropertiesMap = hibernateProperties.determineHibernateProperties(
         jpaProperties.getProperties(), new HibernateSettings());
@@ -43,7 +43,9 @@ public class DataSourceConfigSupport {
   }
 
   protected LocalContainerEntityManagerFactoryBean buildEntityManagerFactory(
-      String persistenceUnitName, DataSource dataSource, Properties properties,
+      String persistenceUnitName,
+      DataSource dataSource,
+      Properties properties,
       String... packageName) {
     final var jpaVendorAdapter = new HibernateJpaVendorAdapter();
 
@@ -62,7 +64,8 @@ public class DataSourceConfigSupport {
     return new JpaTransactionManager(entityManagerFactory);
   }
 
-  protected DataSourceInitializer buildDataSourceInitializer(DataSource dataSource,
+  protected DataSourceInitializer buildDataSourceInitializer(
+      DataSource dataSource,
       ClassPathResource... resources) {
     final var dataSourceInitializer = new DataSourceInitializer();
     dataSourceInitializer.setDataSource(dataSource);

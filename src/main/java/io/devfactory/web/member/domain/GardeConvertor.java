@@ -1,7 +1,6 @@
 package io.devfactory.web.member.domain;
 
 import io.devfactory.global.util.EnumUtils;
-
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
 

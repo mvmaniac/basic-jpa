@@ -1,18 +1,24 @@
 package io.devfactory.web.team.api;
 
+import static io.devfactory.global.util.UriUtils.buildUriToRetrieveById;
+
 import io.devfactory.web.team.dto.TeamMapper;
 import io.devfactory.web.team.dto.request.TeamCreateRequestView;
 import io.devfactory.web.team.dto.request.TeamModifyRequestView;
 import io.devfactory.web.team.dto.response.TeamResponseView;
 import io.devfactory.web.team.service.TeamService;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
 import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Map;
-
-import static io.devfactory.global.util.UriUtils.buildUriToRetrieveById;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 @RequestMapping("/api/teams")
 @RestController
@@ -64,14 +70,16 @@ public class TeamApi {
   }
 
   @PutMapping("/{id}")
-  public ResponseEntity<Map<String, Object>> modifyBoard(@PathVariable Long id,
+  public ResponseEntity<Map<String, Object>> modifyBoard(
+      @PathVariable Long id,
       @Valid @RequestBody TeamModifyRequestView requestView) {
     final var changedId = teamService.changeTeam(id, requestView.toTeam());
     return ResponseEntity.ok(Map.of("id", changedId));
   }
 
   @PutMapping("/query/{id}")
-  public ResponseEntity<Map<String, Object>> modifyBoardWithQuery(@PathVariable Long id,
+  public ResponseEntity<Map<String, Object>> modifyBoardWithQuery(
+      @PathVariable Long id,
       @Valid @RequestBody TeamModifyRequestView requestView) {
     final var changedId = teamService.changeTeamWithQuery(id, requestView.toTeam());
     return ResponseEntity.ok(Map.of("id", changedId));
@@ -87,7 +95,8 @@ public class TeamApi {
 
   @PutMapping("/query/{id}/run-ex")
   public ResponseEntity<Map<String, Object>> modifyBoardWithQueryRuntimeException(
-      @PathVariable Long id, @Valid @RequestBody TeamModifyRequestView requestView) {
+      @PathVariable Long id,
+      @Valid @RequestBody TeamModifyRequestView requestView) {
     final var changedId = teamService.changeTeamWithQueryRuntimeException(id, requestView.toTeam());
     return ResponseEntity.ok(Map.of("id", changedId));
   }
@@ -105,4 +114,3 @@ public class TeamApi {
   }
 
 }
-

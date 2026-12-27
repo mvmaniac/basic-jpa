@@ -4,9 +4,8 @@ import io.devfactory.global.common.annotation.PostgresqlTransaction;
 import io.devfactory.global.error.ServiceRuntimeException;
 import io.devfactory.web.team.domain.postgresql.Team;
 import io.devfactory.web.team.repository.TeamRepository;
-import org.springframework.stereotype.Service;
-
 import java.util.List;
+import org.springframework.stereotype.Service;
 
 @SuppressWarnings({"squid:S112"})
 @PostgresqlTransaction(readOnly = true)

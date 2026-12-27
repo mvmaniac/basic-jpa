@@ -4,9 +4,9 @@ import io.devfactory.global.constant.EnumModel;
 
 public enum TeamType implements EnumModel {
 
-  GENERAL( "일반"),
-  STUDY( "공부"),
-  SPORTS( "운동");
+  GENERAL("일반"),
+  STUDY("공부"),
+  SPORTS("운동");
 
   private final String value;
 
