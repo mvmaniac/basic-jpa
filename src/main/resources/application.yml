@@ -39,10 +39,6 @@ spring:
     hibernate:
       ddl-auto: validate
 
-  devtools:
-    restart.enabled: false
-    livereload.enabled: true
-
 jasypt:
   encryptor:
     algorithm: PBEWITHHMACSHA512ANDAES_256
