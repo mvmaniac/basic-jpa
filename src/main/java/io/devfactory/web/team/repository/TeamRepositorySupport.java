@@ -1,7 +1,8 @@
 package io.devfactory.web.team.repository;
 
-import io.devfactory.web.team.domain.postgresql.Team;
 import java.util.List;
+
+import io.devfactory.web.team.domain.postgresql.Team;
 
 public interface TeamRepositorySupport {
 

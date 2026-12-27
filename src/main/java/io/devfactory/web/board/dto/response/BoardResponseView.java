@@ -1,9 +1,11 @@
 package io.devfactory.web.board.dto.response;
 
-import io.devfactory.global.constant.Yn;
 import java.time.LocalDateTime;
+
 import lombok.Builder;
 import lombok.Getter;
+
+import io.devfactory.global.constant.Yn;
 
 @Getter
 public class BoardResponseView {

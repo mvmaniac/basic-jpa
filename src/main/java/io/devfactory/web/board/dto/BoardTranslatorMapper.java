@@ -1,7 +1,8 @@
 package io.devfactory.web.board.dto;
 
-import io.devfactory.web.board.domain.BoardType;
 import org.mapstruct.Mapper;
+
+import io.devfactory.web.board.domain.BoardType;
 
 @Mapper
 public interface BoardTranslatorMapper {

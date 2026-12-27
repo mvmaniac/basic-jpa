@@ -1,16 +1,18 @@
 package io.devfactory.web.board.service;
 
+import java.util.List;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Slice;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
+
 import io.devfactory.global.common.annotation.MysqlTransaction;
 import io.devfactory.global.common.resolver.SimplePageable;
 import io.devfactory.global.error.ServiceRuntimeException;
 import io.devfactory.web.board.domain.mysql.Board;
 import io.devfactory.web.board.repository.BoardRepository;
 import io.devfactory.web.member.domain.mysql.Member;
-import java.util.List;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Slice;
-import org.springframework.data.domain.Sort;
-import org.springframework.stereotype.Service;
 
 @SuppressWarnings({"squid:S112"})
 @MysqlTransaction

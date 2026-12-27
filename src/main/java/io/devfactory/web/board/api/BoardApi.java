@@ -1,6 +1,19 @@
 package io.devfactory.web.board.api;
 
-import static io.devfactory.global.util.UriUtils.buildUriToRetrieveById;
+import java.util.List;
+import java.util.Map;
+
+import jakarta.validation.Valid;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import io.devfactory.global.common.resolver.SimplePageable;
 import io.devfactory.web.board.dto.BoardMapper;
@@ -11,18 +24,8 @@ import io.devfactory.web.board.dto.response.PageBoardsResponseView;
 import io.devfactory.web.board.dto.response.SliceBoardsResponseView;
 import io.devfactory.web.board.service.BoardService;
 import io.devfactory.web.member.domain.mysql.Member;
-import jakarta.validation.Valid;
-import java.util.List;
-import java.util.Map;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+
+import static io.devfactory.global.util.UriUtils.buildUriToRetrieveById;
 
 @RequestMapping("/api/boards")
 @RestController

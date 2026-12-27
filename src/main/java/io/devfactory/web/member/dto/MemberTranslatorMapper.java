@@ -1,8 +1,9 @@
 package io.devfactory.web.member.dto;
 
+import org.mapstruct.Mapper;
+
 import io.devfactory.global.util.EnumUtils;
 import io.devfactory.web.member.domain.Grade;
-import org.mapstruct.Mapper;
 
 @Mapper
 public interface MemberTranslatorMapper {

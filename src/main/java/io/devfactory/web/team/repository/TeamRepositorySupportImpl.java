@@ -1,12 +1,14 @@
 package io.devfactory.web.team.repository;
 
-import static io.devfactory.web.team.domain.postgresql.QTeam.team;
-
-import com.querydsl.jpa.impl.JPAQueryFactory;
-import io.devfactory.web.team.domain.postgresql.Team;
 import java.time.LocalDateTime;
 import java.util.List;
+
+import com.querydsl.jpa.impl.JPAQueryFactory;
 import lombok.RequiredArgsConstructor;
+
+import io.devfactory.web.team.domain.postgresql.Team;
+
+import static io.devfactory.web.team.domain.postgresql.QTeam.team;
 
 
 @RequiredArgsConstructor

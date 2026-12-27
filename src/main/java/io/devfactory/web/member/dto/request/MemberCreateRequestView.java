@@ -1,11 +1,13 @@
 package io.devfactory.web.member.dto.request;
 
-import io.devfactory.web.member.domain.mysql.Member;
-import io.devfactory.web.member.dto.MemberMapper;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+
 import lombok.Builder;
 import lombok.Getter;
+
+import io.devfactory.web.member.domain.mysql.Member;
+import io.devfactory.web.member.dto.MemberMapper;
 
 @Getter
 public class MemberCreateRequestView {

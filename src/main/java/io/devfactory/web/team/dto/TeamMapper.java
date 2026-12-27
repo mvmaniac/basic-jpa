@@ -1,13 +1,15 @@
 package io.devfactory.web.team.dto;
 
+import java.util.List;
+
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.factory.Mappers;
+
 import io.devfactory.web.team.domain.postgresql.Team;
 import io.devfactory.web.team.dto.request.TeamCreateRequestView;
 import io.devfactory.web.team.dto.request.TeamModifyRequestView;
 import io.devfactory.web.team.dto.response.TeamResponseView;
-import java.util.List;
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
-import org.mapstruct.factory.Mappers;
 
 @Mapper(uses = TeamTranslatorMapper.class)
 public interface TeamMapper {

@@ -1,15 +1,10 @@
 package io.devfactory.web.team.api;
 
-import static io.devfactory.global.util.UriUtils.buildUriToRetrieveById;
-
-import io.devfactory.web.team.dto.TeamMapper;
-import io.devfactory.web.team.dto.request.TeamCreateRequestView;
-import io.devfactory.web.team.dto.request.TeamModifyRequestView;
-import io.devfactory.web.team.dto.response.TeamResponseView;
-import io.devfactory.web.team.service.TeamService;
-import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Map;
+
+import jakarta.validation.Valid;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,6 +14,14 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import io.devfactory.web.team.dto.TeamMapper;
+import io.devfactory.web.team.dto.request.TeamCreateRequestView;
+import io.devfactory.web.team.dto.request.TeamModifyRequestView;
+import io.devfactory.web.team.dto.response.TeamResponseView;
+import io.devfactory.web.team.service.TeamService;
+
+import static io.devfactory.global.util.UriUtils.buildUriToRetrieveById;
 
 @RequestMapping("/api/teams")
 @RestController

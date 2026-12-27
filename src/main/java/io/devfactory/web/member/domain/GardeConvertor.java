@@ -1,8 +1,9 @@
 package io.devfactory.web.member.domain;
 
-import io.devfactory.global.util.EnumUtils;
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
+
+import io.devfactory.global.util.EnumUtils;
 
 @Converter
 public class GardeConvertor implements AttributeConverter<Grade, String> {

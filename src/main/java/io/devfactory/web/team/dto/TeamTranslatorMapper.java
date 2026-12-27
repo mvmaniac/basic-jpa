@@ -1,7 +1,8 @@
 package io.devfactory.web.team.dto;
 
-import io.devfactory.web.team.domain.TeamType;
 import org.mapstruct.Mapper;
+
+import io.devfactory.web.team.domain.TeamType;
 
 @Mapper
 public interface TeamTranslatorMapper {

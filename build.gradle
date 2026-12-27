@@ -10,6 +10,8 @@ plugins {
 group = 'io.devfactory'
 version = '0.0.1-SNAPSHOT'
 
+def basePackage = group.toString()
+
 java {
   toolchain {
     languageVersion = JavaLanguageVersion.of(25)
@@ -64,7 +66,7 @@ spotless {
 
   java {
     target 'src/**/*.java'
-    importOrder('\\#', '')
+    importOrder('java|javax', 'jakarta', '', 'org.springframework', basePackage, '\\#')
     removeUnusedImports()
     eclipse().configFile('.editorconfig-formatter.xml')
   }

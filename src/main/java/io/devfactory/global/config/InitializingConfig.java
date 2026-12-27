@@ -1,15 +1,17 @@
 package io.devfactory.global.config;
 
-import static org.springframework.util.StringUtils.hasText;
+import java.util.Locale;
 
 import com.p6spy.engine.logging.Category;
 import com.p6spy.engine.spy.P6SpyOptions;
 import com.p6spy.engine.spy.appender.MessageFormattingStrategy;
-import java.util.Locale;
 import org.hibernate.engine.jdbc.internal.FormatStyle;
+
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+
+import static org.springframework.util.StringUtils.hasText;
 
 @Configuration
 public class InitializingConfig {

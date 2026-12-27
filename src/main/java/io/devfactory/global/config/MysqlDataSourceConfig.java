@@ -1,11 +1,12 @@
 package io.devfactory.global.config;
 
+import javax.sql.DataSource;
+
+import jakarta.persistence.EntityManagerFactory;
+
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
-import io.devfactory.global.common.annotation.MysqlRepository;
-import io.devfactory.global.config.SqlInitProperties.SqlInitProperty;
-import jakarta.persistence.EntityManagerFactory;
-import javax.sql.DataSource;
+
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -17,6 +18,9 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 import org.springframework.jdbc.datasource.init.DataSourceInitializer;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import org.springframework.transaction.PlatformTransactionManager;
+
+import io.devfactory.global.common.annotation.MysqlRepository;
+import io.devfactory.global.config.SqlInitProperties.SqlInitProperty;
 
 @EnableJpaRepositories(
     basePackages = "io.devfactory.web",

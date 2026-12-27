@@ -1,17 +1,8 @@
 package io.devfactory.web.member.domain.mysql;
 
-import static io.devfactory.global.constant.Yn.Y;
-import static io.devfactory.web.member.domain.Grade.NORMAL;
-import static jakarta.persistence.EnumType.STRING;
-import static jakarta.persistence.FetchType.LAZY;
-import static jakarta.persistence.GenerationType.IDENTITY;
-import static java.util.Objects.nonNull;
-import static lombok.AccessLevel.PROTECTED;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 
-import io.devfactory.global.constant.Yn;
-import io.devfactory.global.model.BaseTimeEntity;
-import io.devfactory.web.member.domain.GardeConvertor;
-import io.devfactory.web.member.domain.Grade;
 import jakarta.persistence.Column;
 import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
@@ -21,11 +12,23 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
+
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+
+import io.devfactory.global.constant.Yn;
+import io.devfactory.global.model.BaseTimeEntity;
+import io.devfactory.web.member.domain.GardeConvertor;
+import io.devfactory.web.member.domain.Grade;
+
+import static io.devfactory.global.constant.Yn.Y;
+import static io.devfactory.web.member.domain.Grade.NORMAL;
+import static jakarta.persistence.EnumType.STRING;
+import static jakarta.persistence.FetchType.LAZY;
+import static jakarta.persistence.GenerationType.IDENTITY;
+import static java.util.Objects.nonNull;
+import static lombok.AccessLevel.PROTECTED;
 
 
 @NoArgsConstructor(access = PROTECTED)

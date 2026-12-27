@@ -1,10 +1,11 @@
 package io.devfactory.web.board.dto.request;
 
+import lombok.Builder;
+import lombok.Getter;
+
 import io.devfactory.web.board.domain.BoardType;
 import io.devfactory.web.board.domain.mysql.Board;
 import io.devfactory.web.board.dto.BoardMapper;
-import lombok.Builder;
-import lombok.Getter;
 
 @Getter
 public class BoardCreateRequestView {

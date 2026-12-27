@@ -1,7 +1,8 @@
 package io.devfactory.web.member.repository;
 
-import io.devfactory.web.member.domain.mysql.Member;
 import java.util.List;
+
+import io.devfactory.web.member.domain.mysql.Member;
 
 public interface MemberRepositorySupport {
 

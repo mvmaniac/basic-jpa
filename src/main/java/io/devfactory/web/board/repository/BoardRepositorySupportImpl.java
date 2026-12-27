@@ -1,13 +1,15 @@
 package io.devfactory.web.board.repository;
 
-import static io.devfactory.web.board.domain.mysql.QBoard.board;
-import static io.devfactory.web.member.domain.mysql.QMember.member;
-
-import com.querydsl.jpa.impl.JPAQueryFactory;
-import io.devfactory.web.board.domain.mysql.Board;
 import java.time.LocalDateTime;
 import java.util.List;
+
+import com.querydsl.jpa.impl.JPAQueryFactory;
 import lombok.RequiredArgsConstructor;
+
+import io.devfactory.web.board.domain.mysql.Board;
+
+import static io.devfactory.web.board.domain.mysql.QBoard.board;
+import static io.devfactory.web.member.domain.mysql.QMember.member;
 
 @RequiredArgsConstructor
 public class BoardRepositorySupportImpl implements BoardRepositorySupport {
