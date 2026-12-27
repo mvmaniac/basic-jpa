@@ -30,14 +30,11 @@ public class SqlInitProperties {
   @Setter
   @Getter
   public static class SqlInitProperty {
-
     private List<String> locations;
 
     public ClassPathResource[] toClassPathResources() {
-      return locations.stream().map(ClassPathResource::new)
-          .toList().toArray(new ClassPathResource[0]);
+      return locations.stream().map(ClassPathResource::new).toArray(ClassPathResource[]::new);
     }
-
   }
 
 }

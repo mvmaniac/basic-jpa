@@ -26,8 +26,7 @@ public class PageBoardsResponseView {
   }
 
   public static PageBoardsResponseView of(Page<BoardResponseView> page) {
-    return new PageBoardsResponseView(
-        page.getTotalElements(), page.getTotalPages(), page.hasNext(), page.getContent());
+    return new PageBoardsResponseView(page.getTotalElements(), page.getTotalPages(), page.hasNext(), page.getContent());
   }
 
 }

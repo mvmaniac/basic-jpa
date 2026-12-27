@@ -42,8 +42,8 @@ public class SimplePageableMethodArgumentResolver implements HandlerMethodArgume
       NativeWebRequest webRequest,
       WebDataBinderFactory binderFactory) {
 
-    String pageParameter = webRequest.getParameter(pageParameterName);
-    String sizeParameter = webRequest.getParameter(sizeParameterName);
+    final var pageParameter = webRequest.getParameter(pageParameterName);
+    final var sizeParameter = webRequest.getParameter(sizeParameterName);
 
     final var pageAndSizeGiven = hasLength(pageParameter) && hasLength(sizeParameter);
 
