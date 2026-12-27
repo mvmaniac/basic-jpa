@@ -3,6 +3,7 @@ package io.devfactory.global.config;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 import io.devfactory.global.common.annotation.MysqlRepository;
+import io.devfactory.global.config.SqlInitProperties.SqlInitProperty;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.*;
@@ -47,14 +48,14 @@ public class MysqlDataSourceConfig extends DataSourceConfigSupport {
   @Primary
   @Bean
   public PlatformTransactionManager mysqlTransactionManager(
-      @Qualifier("mysqlEntityManagerFactory") EntityManagerFactory mysqlEntityManagerFactory) {
-    return buildTransactionManager(mysqlEntityManagerFactory);
+      @Qualifier("mysqlEntityManagerFactory") EntityManagerFactory entityManagerFactory) {
+    return buildTransactionManager(entityManagerFactory);
   }
 
   @Bean
   public DataSourceInitializer mysqlDataSourceInitializer(
       @Qualifier("mysqlDataSource") DataSource mysqlDataSource,
-      @Qualifier("mysqlSqlInitProperty") SqlInitProperties.SqlInitProperty mysqlSqlInitProperty) {
+      @Qualifier("mysqlSqlInitProperty") SqlInitProperty mysqlSqlInitProperty) {
     return super.buildDataSourceInitializer(mysqlDataSource, mysqlSqlInitProperty.toClassPathResources());
   }
 

@@ -3,6 +3,7 @@ package io.devfactory.global.config;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 import io.devfactory.global.common.annotation.PostgresqlRepository;
+import io.devfactory.global.config.SqlInitProperties.SqlInitProperty;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -47,14 +48,14 @@ public class PostgresqlDataSourceConfig extends DataSourceConfigSupport {
 
   @Bean
   public PlatformTransactionManager postgresqlTransactionManager(
-      @Qualifier("postgresqlEntityManagerFactory") EntityManagerFactory postgresqlEntityManagerFactory) {
-    return buildTransactionManager(postgresqlEntityManagerFactory);
+      @Qualifier("postgresqlEntityManagerFactory") EntityManagerFactory entityManagerFactory) {
+    return buildTransactionManager(entityManagerFactory);
   }
 
   @Bean
   public DataSourceInitializer postgresqlDataSourceInitializer(
       @Qualifier("postgresqlDataSource") DataSource postgresqlDataSource,
-      @Qualifier("postgresqlSqlInitProperty") SqlInitProperties.SqlInitProperty postgresqlSqlInitProperty) {
+      @Qualifier("postgresqlSqlInitProperty") SqlInitProperty postgresqlSqlInitProperty) {
     return super.buildDataSourceInitializer(postgresqlDataSource, postgresqlSqlInitProperty.toClassPathResources());
   }
 
